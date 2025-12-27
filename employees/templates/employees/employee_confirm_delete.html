@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Employee - Employee Management{% endblock %}
+{% block page_title %}Delete Employee{% endblock %}
+
+{% block content %}
+<div class="fade-in" style="display: flex; justify-content: center; align-items: center; min-height: 50vh;">
+    <div class="card" style="width: 100%; max-width: 500px; text-align: center; border-top: 4px solid var(--color-danger);">
+        <div style="font-size: 3rem; color: var(--color-danger); margin-bottom: 1rem;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <h3 style="margin-bottom: 1rem;">Are you sure?</h3>
+        <p style="color: var(--color-text-light); margin-bottom: 2rem;">
+            Do you really want to delete the employee record for <strong>{{ employee.name }}</strong>?<br>
+            This process cannot be undone.
+        </p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{% url 'employee_list' %}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

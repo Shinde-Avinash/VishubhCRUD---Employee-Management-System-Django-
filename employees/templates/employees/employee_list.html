@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Employees - Employee Management{% endblock %}
+{% block page_title %}Employees{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="search-bar">
+            <form method="GET" action="{% url 'employee_list' %}" style="display: flex; gap: 0.5rem;">
+                <input type="text" name="q" class="form-control" placeholder="Search employees..." value="{{ request.GET.q }}" style="width: 300px;">
+                <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+        <a href="{% url 'employee_create' %}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Add Employee
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>
+                        <div style="font-weight: 500;">{{ emp.name }}</div>
+                    </td>
+                    <td style="color: var(--color-text-light);">{{ emp.email }}</td>
+                    <td><span class="badge badge-dept">{{ emp.department }}</span></td>
+                    <td>${{ emp.salary }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{% url 'employee_update' emp.id %}" class="btn btn-secondary" style="padding: 0.5rem; font-size: 0.9rem;">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <a href="{% url 'employee_delete' emp.id %}" class="btn btn-danger" style="padding: 0.5rem; font-size: 0.9rem; background-color: rgba(214, 48, 49, 0.1); color: var(--color-danger);">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Employee Management{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+                <div class="kpi-value">{{ total_employees }}</div>
+                <div class="kpi-label">Total Employees</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+                <div class="kpi-value">${{ avg_salary }}</div>
+                <div class="kpi-label">Average Salary</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-building-user"></i></div>
+            <div>
+                <div class="kpi-value">{{ department_count }}</div>
+                <div class="kpi-label">Departments</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Department Distribution</h3>
+            <canvas id="deptChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Recent Employees</h3>
+            <div class="table-container" style="margin-top: 1rem; box-shadow: none;">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Joint Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in recent_employees %}
+                        <tr>
+                            <td>{{ emp.name }}</td>
+                            <td><span class="badge badge-dept">{{ emp.department }}</span></td>
+                            <td>Today</td> <!-- Mock date -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('deptChart').getContext('2d');
+    const deptData = {
+        labels: [{% for item in dept_stats %}'{{ item.department }}',{% endfor %}],
+        datasets: [{
+            label: 'Employees',
+            data: [{% for item in dept_stats %}{{ item.count }},{% endfor %}],
+            backgroundColor: [
+                'rgba(108, 92, 231, 0.7)',
+                'rgba(0, 184, 148, 0.7)',
+                'rgba(253, 203, 110, 0.7)',
+                'rgba(225, 112, 85, 0.7)',
+                'rgba(116, 185, 255, 0.7)',
+                'rgba(162, 155, 254, 0.7)'
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: deptData,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

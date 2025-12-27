@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Employee Management{% endblock %}</title>
+    <!-- Fonts & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-users-gear"></i> VishubhCRUD
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'employee_list' %}" class="{% if request.path == '/' or 'employee' in request.path %}active{% endif %}">
+                        <i class="fa-solid fa-user-group"></i> Employees
+                    </a>
+                </li>
+                <!-- Add more links here -->
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+                <div class="user-profile">
+                    <!-- Placeholder for user profile if auth is added later -->
+                    <span class="btn btn-secondary"><i class="fa-solid fa-user"></i> Admin</span>
+                </div>
+            </header>
+
+            <!-- Messages -->
+            {% if messages %}
+                <div class="messages-container" style="margin-bottom: 2rem;">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" style="padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.5rem; background-color: {% if message.tags == 'error' %}#ffebee{% else %}#e8f5e9{% endif %}; color: {% if message.tags == 'error' %}#c62828{% else %}#2e7d32{% endif %}; border: 1px solid {% if message.tags == 'error' %}#ef9a9a{% else %}#a5d6a7{% endif %};">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Page Content -->
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>
