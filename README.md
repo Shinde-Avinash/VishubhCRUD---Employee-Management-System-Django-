@@ -1,9 +1,9 @@
-# VishubhCRUD - Employee Management System
+### VishubhCRUD - Employee Management System
 
 A premium, modern web application for managing employee data, built with Django and a custom CSS design system.
 
-![Dashboard Preview](https://via.placeholder.com/800x400?text=Dashboard+Preview) 
-*(Replace with actual screenshot if available)*
+<img width="1347" height="597" alt="image" src="https://github.com/user-attachments/assets/47ba755f-5f0a-4997-8913-3837cd6a2a80" />
+
 
 ## 🚀 Features
 
